@@ -105,6 +105,7 @@ export const publications = [
     imageWidth: 1200,
     imageHeight: 731,
     links: [
+      { label: 'View preprint (arXiv)', url: 'https://arxiv.org/abs/2611.35421' },
       { label: 'View preprint (PDF)', url: 'https://eego-unc.github.io/Lab/publications/inserra_explaining_eeg.pdf' },
     ],
     sourceUrl: 'https://eego-unc.github.io/Lab/#research',

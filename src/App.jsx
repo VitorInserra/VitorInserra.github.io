@@ -100,8 +100,11 @@ function Home({ theme, reduced, onOpen }) {
         <div id="name-heading"><Title className="welcome-title">{profile.name}</Title></div>
         {profile.introduction && <p className="introduction" data-intro><BrandText>{profile.introduction}</BrandText></p>}
       </div>
+      {profile.links.length > 0 && <nav className="hero-actions" aria-label="Social links" data-intro>
+        {profile.links.map(link => <a className="button" key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label}<Icon name="external" size={16} /></a>)}
+      </nav>}
       <div className="lab-project" data-intro>
-        <a className="lab-link" href="https://eego-unc.github.io/Lab/#home" target="_blank" rel="noreferrer" aria-describedby="lab-project-caption"><img src={`${import.meta.env.BASE_URL}eego-lab-logo.webp`} alt="EEGo Lab" width="58" height="40" /><Icon name="external" size={14} /></a>
+        <a className="lab-link" href="https://eego-unc.github.io/Lab/#home" target="_blank" rel="noreferrer" aria-describedby="lab-project-caption"><img src={`${import.meta.env.BASE_URL}eego-lab-logo.webp`} alt="EEGo Lab" width="86.25" height="59.8" /><Icon name="external" size={20.7} /></a>
         <p id="lab-project-caption" className="lab-project-caption">My current project</p>
       </div>
       <a className="hero-scroll" href="#my-story" data-intro><span>MY STORY</span><Icon name="down" size={14} /></a>
@@ -191,7 +194,7 @@ function Footer() {
 
 export default function App() {
   const [route, setRoute] = useState(readRoute);
-  const [theme, setTheme] = useState(document.documentElement.dataset.theme || 'light');
+  const [theme, setTheme] = useState(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
   const [menuOpen, setMenuOpen] = useState(false);
   const [detail, setDetail] = useState(null);
   const [lenis, setLenis] = useState(null);
@@ -204,8 +207,13 @@ export default function App() {
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#121212' : '#ffffff';
-    try { localStorage.setItem('personal-site-monochrome-theme', theme); } catch { /* Private browsing may disable storage. */ }
   }, [theme]);
+
+  function toggleTheme() {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(nextTheme);
+    try { localStorage.setItem('personal-site-theme-preference', nextTheme); } catch { /* Private browsing may disable storage. */ }
+  }
 
   useEffect(() => {
     document.documentElement.classList.toggle('reduce-motion', reduced);
@@ -279,7 +287,7 @@ export default function App() {
 
   return <>
     <a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content').focus(); }}>Skip to content</a>
-    <Header route={route} theme={theme} onThemeChange={() => setTheme(theme === 'dark' ? 'light' : 'dark')} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
+    <Header route={route} theme={theme} onThemeChange={toggleTheme} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
     <main id="main-content" tabIndex={-1} ref={pageRef}>
       {route === 'home' && <Home theme={theme} reduced={reduced} onOpen={setDetail} />}
       {route === 'projects' && <Projects onOpen={setDetail} />}
